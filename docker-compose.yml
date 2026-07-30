@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  sentinelsoc:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelsoc-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - VIRUSTOTAL_API_KEY=${VIRUSTOTAL_API_KEY}
+      - ABUSEIPDB_API_KEY=${ABUSEIPDB_API_KEY}
+      - ALIENVAULT_API_KEY=${ALIENVAULT_API_KEY}
+      - NVD_API_KEY=${NVD_API_KEY}
+    networks:
+      - sentinelsoc_net
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: sentinelsoc-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      sentinelsoc:
+        condition: service_healthy
+    networks:
+      - sentinelsoc_net
+
+networks:
+  sentinelsoc_net:
+    driver: bridge

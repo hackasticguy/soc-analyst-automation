@@ -1,0 +1,6 @@
+{
+  "name": "SentinelSOC",
+  "description": "AI-powered Security Operations Center (SOC) Automation Platform for incident investigation, threat triaging, and automated playbook execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
